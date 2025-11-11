@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Traffic Signal Using DOM Manipulation</title>
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(to bottom, #1b2735, #090a0f);
+    color: #fff;
+    text-align: center;
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  h1 {
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px #00e0ff;
+    font-size: 2rem;
+  }
+
+  .signal {
+    width: 120px;
+    background: linear-gradient(145deg, #2f2f2f, #1a1a1a);
+    padding: 20px;
+    border-radius: 30px;
+    box-shadow: 0 0 30px rgba(0,0,0,0.5);
+    position: relative;
+  }
+
+  .light {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: #333;
+    margin: 15px auto;
+    box-shadow: inset 0 0 15px #000;
+    position: relative;
+  }
+
+  .light.active.red {
+    background: red;
+    box-shadow: 0 0 25px 10px red;
+  }
+  .light.active.yellow {
+    background: yellow;
+    box-shadow: 0 0 25px 10px yellow;
+  }
+  .light.active.green {
+    background: limegreen;
+    box-shadow: 0 0 25px 10px limegreen;
+  }
+
+  .progress-ring {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    border: 4px solid rgba(255,255,255,0.3);
+    box-sizing: border-box;
+    transform: rotate(-90deg);
+  }
+
+  .progress-ring .progress {
+    position: absolute;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    border: 4px solid transparent;
+    border-top-color: white;
+    transition: stroke-dashoffset 1s linear;
+  }
+
+  #status {
+    margin-top: 25px;
+    font-size: 1.4rem;
+    font-weight: bold;
+    transition: color 0.3s ease;
+  }
+
+  #timer {
+    font-size: 1.2rem;
+    margin: 10px 0;
+  }
+
+  .buttons {
+    margin-top: 10px;
+  }
+
+  button {
+    margin: 5px;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 10px;
+    background: #00bcd4;
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    background: #0097a7;
+    box-shadow: 0 0 15px #00e0ff;
+  }
+</style>
+</head>
+<body>
+<h1>🚦 Traffic Signal Using DOM Manipulation</h1>
+<div class="signal">
+  <div class="light red" id="redLight"></div>
+  <div class="light yellow" id="yellowLight"></div>
+  <div class="light green" id="greenLight"></div>
+</div>
+
+<div id="status">STOP!</div>
+<div id="timer">Timer: 5</div>
+
+<div class="buttons">
+  <button onclick="startSignal()">Start</button>
+  <button onclick="pauseSignal()">Pause</button>
+  <button onclick="resetSignal()">Reset</button>
+</div>
+
+<script>
+let lights = ["red", "yellow", "green"];
+let durations = [5, 3, 5]; // seconds for each light
+let index = 0;
+let timeLeft = durations[index];
+let interval;
+let running = false;
+
+function updateSignal() {
+  document.querySelectorAll('.light').forEach(light => light.classList.remove('active'));
+  document.getElementById(lights[index] + "Light").classList.add("active");
+
+  const status = document.getElementById("status");
+  if (lights[index] === "red") status.textContent = "STOP!";
+  if (lights[index] === "yellow") status.textContent = "READY!";
+  if (lights[index] === "green") status.textContent = "GO!";
+
+  status.style.color = lights[index];
+}
+
+function startSignal() {
+  if (running) return;
+  running = true;
+  updateSignal();
+  interval = setInterval(() => {
+    document.getElementById("timer").textContent = `Timer: ${timeLeft}`;
+    timeLeft--;
+    if (timeLeft < 0) {
+      index = (index + 1) % lights.length;
+      timeLeft = durations[index];
+      updateSignal();
+    }
+  }, 1000);
+}
+
+function pauseSignal() {
+  clearInterval(interval);
+  running = false;
+}
+
+function resetSignal() {
+  clearInterval(interval);
+  running = false;
+  index = 0;
+  timeLeft = durations[index];
+  updateSignal();
+  document.getElementById("timer").textContent = `Timer: ${timeLeft}`;
+  document.getElementById("status").textContent = "STOP!";
+}
+updateSignal();
+</script>
+</body>
+</html>

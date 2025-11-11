@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dynamic Theme Switcher | Web Storage Case Study</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+  * { box-sizing: border-box; font-family: 'Inter', sans-serif; transition: all 0.3s ease; }
+  body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  :root {
+    --bg: linear-gradient(135deg,#e0e0e0,#ffffff);
+    --card-bg: rgba(255,255,255,0.8);
+    --text: #111;
+    --accent: #007bff;
+    --glow: #007bff55;
+  }
+
+  body.dark {
+    --bg: radial-gradient(circle at 20% 20%, #0f0f12, #1a1a1f);
+    --card-bg: rgba(18,18,20,0.85);
+    --text: #f5f5f5;
+    --accent: #00eaff;
+    --glow: #00eaff66;
+  }
+
+  .container {
+    background: var(--card-bg);
+    padding: 40px 50px;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px var(--glow), inset 0 0 20px rgba(255,255,255,0.05);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    width: 90%;
+    max-width: 480px;
+    animation: fadeIn 1s ease;
+  }
+
+  @keyframes fadeIn {
+    from {opacity:0;transform:scale(0.9);}
+    to {opacity:1;transform:scale(1);}
+  }
+
+  h1 {
+    font-weight: 600;
+    font-size: 2rem;
+    background: linear-gradient(90deg,var(--accent),#8b5cf6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 15px;
+  }
+
+  p {
+    font-size: 0.95rem;
+    opacity: 0.8;
+    margin-bottom: 25px;
+  }
+
+  .switch {
+    width: 70px;
+    height: 35px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 35px;
+    position: relative;
+    margin: 0 auto;
+    cursor: pointer;
+    box-shadow: inset 0 0 5px rgba(0,0,0,0.2);
+  }
+
+  .switch::before {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 4px;
+    width: 29px;
+    height: 29px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 15px var(--glow);
+    transition: 0.3s ease;
+  }
+
+  body.dark .switch::before {
+    left: 36px;
+    background: var(--accent);
+    box-shadow: 0 0 20px var(--glow);
+  }
+
+  .theme-label {
+    margin-top: 15px;
+    font-weight: 600;
+    font-size: 1rem;
+  }
+
+  .glow-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.3;
+    animation: float 8s infinite ease-in-out;
+  }
+
+  @keyframes float {
+    0%,100% {transform: translateY(0);}
+    50% {transform: translateY(-15px);}
+  }
+
+  .orb1 {
+    width: 160px; height: 160px;
+    background: #00eaff;
+    top: -40px; left: -60px;
+  }
+  .orb2 {
+    width: 200px; height: 200px;
+    background: #8b5cf6;
+    bottom: -60px; right: -50px;
+  }
+
+  footer {
+    position: absolute;
+    bottom: 10px;
+    width: 100%;
+    text-align: center;
+    font-size: 12px;
+    color: var(--text);
+    opacity: 0.6;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="glow-orb orb1"></div>
+    <div class="glow-orb orb2"></div>
+    <h1>Dynamic Theme Switcher</h1>
+    <p>Switch between Light and Dark mode — your preference is saved automatically using localStorage.</p>
+    <div class="switch" id="themeSwitch"></div>
+    <div class="theme-label" id="themeLabel">Current Theme: Light</div>
+    <footer>Web Storage Case Study • 2025</footer>
+  </div>
+
+<script>
+const switchBtn = document.getElementById('themeSwitch');
+const label = document.getElementById('themeLabel');
+
+function applyTheme(theme){
+  if(theme === 'dark'){
+    document.body.classList.add('dark');
+    label.textContent = 'Current Theme: Dark';
+  } else {
+    document.body.classList.remove('dark');
+    label.textContent = 'Current Theme: Light';
+  }
+}
+
+// Load saved theme
+let savedTheme = localStorage.getItem('theme') || 'light';
+applyTheme(savedTheme);
+
+// Toggle theme on click
+switchBtn.addEventListener('click', () => {
+  let currentTheme = document.body.classList.contains('dark') ? 'dark' : 'light';
+  let newTheme = currentTheme === 'light' ? 'dark' : 'light';
+  applyTheme(newTheme);
+  localStorage.setItem('theme', newTheme);
+});
+</script>
+</body>
+</html>

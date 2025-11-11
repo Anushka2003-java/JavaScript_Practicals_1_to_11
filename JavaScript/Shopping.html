@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shine & Glam</title>
+  <link rel="stylesheet" href="shopping.css">
+</head>
+<body>
+
+  
+  <header>
+    <div class="logo">✨ Shine & Glam 💄</div>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Cosmetics</a>
+      <a href="#">Offers</a>
+      <a href="#">Contact</a>
+    </nav>
+    <button class="cart-btn" onclick="calculateBill()">🛒 View Bill</button>
+  </header>
+
+  
+  <section class="banner">
+    <h1>Beauty Bonanza 💖 Get Your Amazing Deals!</h1>
+    <p>Upto 25% OFF on Bestsellers | Flat 20% OFF on Entire Range ✨</p>
+  </section>
+
+  
+  <main>
+    <h2 class="section-title">Cosmetics Collection</h2>
+
+    <div class="product-grid">
+
+      <div class="product-card">
+        <img src="https://images-static.nykaa.com/media/catalog/product/a/a/aa8d45fDIORX00000774_6.jpg?tr=w-500" alt="Lipstick">
+        <h3>Lipstick 💋</h3>
+        <p><span class="old-price">₹600</span> <span class="price">₹500</span></p>
+        <input type="number" min="0" value="0" id="lipstickQty">
+      </div>
+
+      <div class="product-card">
+        <img src="https://www.lakmesalon.in/cdn/shop/files/29686_H-8901030971099.jpg?v=1698990813&width=1946" alt="Foundation">
+        <h3>Foundation 🧴</h3>
+        <p><span class="old-price">₹1500</span> <span class="price">₹1200</span></p>
+        <input type="number" min="0" value="0" id="foundationQty">
+      </div>
+
+      <div class="product-card">
+        <img src="https://revlon.co.in/cdn/shop/files/8902656303769_1_1080x.jpg?v=1731135676" alt="Eyeliner">
+        <h3>Eyeliner 👁️</h3>
+        <p><span class="old-price">₹400</span> <span class="price">₹300</span></p>
+        <input type="number" min="0" value="0" id="eyelinerQty">
+      </div>
+
+      <div class="product-card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTiRu2EfUojHm9ggLODoyHDJyNHdp9kFbTRMQ&s" alt="Perfume">
+        <h3>Perfume 🌸</h3>
+        <p><span class="old-price">₹1800</span> <span class="price">₹1500</span></p>
+        <input type="number" min="0" value="0" id="perfumeQty">
+      </div>
+
+    </div>
+
+    <button onclick="calculateBill()" class="bill-btn">Calculate Bill</button>
+
+   
+    <section class="bill-section">
+      <h2>Your Bill 🧾</h2>
+      <div id="billOutput"></div>
+    </section>
+  </main>
+
+  
+  <footer>
+    &copy; 2025 Shine & Glam | Designed with 💖 by Anushka
+  </footer>
+
+  <script src="shopping.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grade Calculator</title>
+  <link rel="stylesheet" href="grading.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Grade Calculator</h1>
+      <p>Check your grade, progress, and performance instantly</p>
+    </header>
+
+    <main>
+      <form id="gradeForm">
+        <label for="marks">Enter Marks (0 - 100):</label>
+        <input type="number" id="marks" name="marks" min="0" max="100" required>
+        <button type="submit">Check Grade</button>
+      </form>
+
+      <div class="result" id="resultBox">
+        <h2>Your Grade</h2>
+        <p id="gradeOutput">--</p>
+
+        <div class="progress-container">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <p class="remarks" id="remarks">--</p>
+      </div>
+    </main>
+
+    <footer>
+      <p>© 2025 Educational Tools | Designed for Students</p>
+    </footer>
+  </div>
+
+  <script src="grading.js"></script>
+</body>
+</html>

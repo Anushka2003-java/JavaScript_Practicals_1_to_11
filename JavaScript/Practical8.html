@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>FitBase • Gym Admission</title>
+<style>
+  /* ---------- Fonts & reset ---------- */
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body { font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background:#0b0f14;color:#e6eef8; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+
+  /* ---------- color theme ---------- */
+  :root{
+    --bg-dark:#071018;
+    --card:#0f1b26;
+    --muted:#98a4b2;
+    --accent:#00b0ff;      /* electric blue */
+    --accent-2:#1aa3ff;
+    --glass: rgba(255,255,255,0.03);
+    --glass-2: rgba(255,255,255,0.02);
+    --success:#22c55e;
+    --danger:#ff5c5c;
+    --max-width:1100px;
+  }
+
+  /* ---------- layout ---------- */
+  .wrap{min-height:100vh;display:flex;flex-direction:column;align-items:center;gap:48px;padding:28px 18px;background:
+    radial-gradient(700px 300px at 10% 10%, rgba(0,176,255,0.06), transparent 8%),
+    radial-gradient(700px 300px at 90% 85%, rgba(26,163,255,0.04), transparent 8%),
+    linear-gradient(180deg,var(--bg-dark), #041019 140%);
+  }
+
+  .container{width:100%;max-width:var(--max-width);margin:0 auto;}
+
+/* ---------- NAV ---------- */
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:18px 8px;}
+  .brand{display:flex;gap:12px;align-items:center;cursor:pointer}
+  .brand .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;font-weight:800;color:#01232f;box-shadow:0 8px 30px rgba(0,176,255,0.08)}
+  .brand h4{font-size:18px;font-weight:700;color:#eaf6ff}
+  .nav-links{display:flex;gap:18px;align-items:center}
+  .nav-links a{color:var(--muted);text-decoration:none;font-weight:600;font-size:14px;padding:8px 10px;border-radius:8px}
+  .nav-links a:hover{color:#fff;background:linear-gradient(90deg, rgba(0,176,255,0.06), transparent);transform:translateY(-2px)}
+  .cta-btn{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#031827;padding:10px 14px;border-radius:10px;font-weight:700;border:none;cursor:pointer;box-shadow:0 8px 26px rgba(0,176,255,0.12)}
+  .cta-btn:active{transform:scale(.99)}
+
+/* ---------- HERO ---------- */
+  .hero{display:grid;grid-template-columns:1fr 480px;gap:32px;align-items:center;padding:40px 8px}
+  @media(max-width:980px){ .hero{grid-template-columns:1fr; padding:28px 8px} }
+  .hero-left{max-width:640px}
+  .eyebrow{color:var(--accent);background:linear-gradient(90deg, rgba(0,176,255,0.09), transparent);display:inline-block;padding:6px 10px;border-radius:999px;font-weight:700;margin-bottom:14px}
+  .hero h1{font-size:48px;line-height:1.02;margin-bottom:14px;color:linear-gradient(90deg,#fff,#d4f7ff);font-weight:800}
+  .hero h1 span{background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .hero p{color:var(--muted);font-size:16px;margin-bottom:22px}
+  .hero-cta{display:flex;gap:14px;align-items:center}
+  .ghost{border:1px solid rgba(255,255,255,0.04);padding:10px 14px;border-radius:10px;background:transparent;color:var(--muted);cursor:pointer}
+  .visual-card{position:relative;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:22px;box-shadow:0 12px 40px rgba(2,6,23,0.6);min-height:360px;display:flex;flex-direction:column;justify:center;align-items:center}
+  .visual-figure{width:100%;height:220px;background:
+    radial-gradient(circle at 30% 30%, rgba(0,176,255,0.08), transparent 6%),
+    linear-gradient(180deg,#081018,#0f1720); 
+    border-radius:10px;display:grid;place-items:center;color:rgba(255,255,255,0.06);font-weight:900;font-size:120px}
+    .hero-img {
+  width: 100%;
+  max-width: 420px;
+  border-radius: 25px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+  object-fit: cover;
+}
+
+.hero-img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.35);
+}
+
+
+/* ---------- ABOUT ---------- */
+  .about{display:flex;gap:22px;align-items:center;padding:30px 8px}
+  .about .card{flex:1;padding:20px;border-radius:12px;background:var(--card);box-shadow:0 10px 30px rgba(0,0,0,0.35)}
+  .about h3{color:#eaf6ff;margin-bottom:10px}
+  .about p{color:var(--muted);line-height:1.5}
+
+/* ---------- TRAINERS ---------- */
+  .trainers{display:flex;gap:18px;flex-wrap:wrap}
+  .trainer{width:240px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:16px;box-shadow:0 8px 30px rgba(0,0,0,0.35);transition:transform .28s}
+  .trainer:hover{transform:translateY(-8px)}
+  .trainer .img{height:140px;border-radius:10px;background:linear-gradient(180deg,#051323,#0a2938);display:grid;place-items:center;color:rgba(255,255,255,0.06);font-size:64px;margin-bottom:12px}
+  .trainer h4{font-size:16px;margin-bottom:6px}
+  .trainer p{color:var(--muted);font-size:14px}
+
+/* ---------- PLANS ---------- */
+  .plans{display:flex;gap:18px;flex-wrap:wrap;align-items:stretch}
+  .plan{flex:1;min-width:220px;border-radius:12px;padding:18px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));box-shadow:0 10px 30px rgba(0,0,0,0.3);position:relative;overflow:hidden}
+  .plan .price{font-size:26px;font-weight:800;color:#eaf6ff;margin-bottom:8px}
+  .plan p{color:var(--muted);margin-bottom:12px}
+  .plan .action{margin-top:auto}
+  .badge{position:absolute;top:14px;right:14px;background:linear-gradient(90deg,var(--accent),var(--accent-2));padding:6px 10px;border-radius:999px;font-weight:800;color:#031827}
+
+/* ---------- FORM ---------- */
+  .form-wrap{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:20px;border-radius:12px;box-shadow:0 12px 36px rgba(0,0,0,0.5)}
+  form{display:flex;flex-direction:column;gap:12px}
+  label{font-weight:700;font-size:13px;color:#dbefff}
+  input,select,textarea{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:12px;border-radius:10px;color:#e6f6ff;font-size:14px;outline:none;transition:all .18s}
+  input::placeholder,textarea::placeholder{color:rgba(230,246,255,0.45)}
+  input:focus,select:focus,textarea:focus{box-shadow:0 8px 30px rgba(0,176,255,0.06);transform:translateY(-2px);border-color:rgba(0,176,255,0.14)}
+  .row{display:flex;gap:12px}
+  .row .half{flex:1}
+  .note{font-size:13px;color:var(--muted)}
+  .err{color:var(--danger);font-size:12px;display:none}
+  .submit {background:linear-gradient(90deg,var(--accent),var(--accent-2));padding:12px;border-radius:10px;border:none;color:#031827;font-weight:800;cursor:pointer;margin-top:6px}
+  .submit:disabled{opacity:0.5;cursor:not-allowed;transform:none;filter:grayscale(.15)}
+
+/* ---------- FOOTER ---------- */
+  footer{margin-top:18px;color:var(--muted);font-size:13px;text-align:center;padding:12px}
+
+/* ---------- responsive ---------- */
+  @media(max-width:980px){
+    .hero{grid-template-columns:1fr;gap:18px}
+    .visual-card{min-height:260px}
+    .trainers{justify-content:center}
+    .plans{flex-direction:column}
+  }
+
+  /* small polish: progress bar under nav when clicking Join */
+  .scrollLine{height:3px;background:linear-gradient(90deg,var(--accent),var(--accent-2));width:0%;transition:width .8s}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="container">
+    <!-- NAV -->
+    <nav class="nav" aria-label="Main navigation">
+      <div class="brand" onclick="scrollToSection('hero')">
+        <div class="logo">FB</div>
+        <div><h4>FitBase</h4></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:20px">
+        <div class="nav-links" aria-hidden="false">
+          <a href="#about" onclick="scrollToSection('about')">About</a>
+          <a href="#trainers" onclick="scrollToSection('trainers')">Trainers</a>
+          <a href="#plans" onclick="scrollToSection('plans')">Plans</a>
+          <a href="#admission" onclick="scrollToSection('admission')">Admission</a>
+        </div>
+        <button class="cta-btn" onclick="scrollToSection('admission')">Join Now</button>
+      </div>
+    </nav>
+    <div class="scrollLine" id="scrollLine"></div>
+
+    <!-- HERO -->
+    <section id="hero" class="hero" aria-label="Hero">
+      <div class="hero-left">
+        <div class="eyebrow">FUEL YOUR BODY</div>
+        <h1>Build Strength, <span>Own Confidence</span></h1>
+        <p>FitBase is a modern strength & conditioning studio. We combine progressive training, expert coaching and clean facilities to help you reach goals faster.</p>
+        <div class="hero-cta">
+          <button class="cta-btn" onclick="scrollToSection('admission')">Join Now</button>
+          <button class="ghost" onclick="scrollToSection('plans')">See Plans</button>
+        </div>
+        <div style="margin-top:18px;color:var(--muted);font-size:13px">No spam. Cancel anytime. Memberships tailored to you.</div>
+      </div>
+
+      <aside class="visual-card" aria-hidden="true">
+        <!-- stylized hero visual placeholder -->
+        <div class="visual-figure">
+  <img src="https://png.pngtree.com/thumb_back/fh260/background/20240329/pngtree-rows-of-dumbbells-in-the-gym-image_15662386.jpg" alt="Gym interior" class="hero-img">
+</div>
+
+        <div style="margin-top:18px;color:var(--muted);font-size:14px">State-of-the-art equipment • Personal coaching • Flexible plans</div>
+      </aside>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="about container" aria-label="About">
+      <div class="card">
+        <h3>Why FitBase?</h3>
+        <p>We blend science-backed programming with hands-on coaching. Whether you're starting out or pushing limits — you get structured progress, nutrition tips and community accountability.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;min-width:220px">
+        <div class="card" style="padding:18px">
+          <strong>Open 7 days</strong>
+          <div class="note">Early mornings & late evenings</div>
+        </div>
+        <div class="card" style="padding:18px">
+          <strong>Clean & Safe</strong>
+          <div class="note">Sanitized equipment • Trained staff</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRAINERS -->
+    <!-- TRAINERS -->
+<section id="trainers" class="container" style="padding:12px 0">
+  <h3 style="margin-bottom:14px">Meet Our Trainers</h3>
+  <div class="trainers">
+    <div class="trainer">
+      <div class="img" style="background-image:url('https://media.istockphoto.com/id/2027278927/photo/young-athletic-woman-exercising-with-barbell-during-sports-training-in-a-gym.jpg?s=612x612&w=0&k=20&c=ifFL7Mqc8NwTj25PAx4ONy1OOQZvc1S_kVOofsbLgFw=');background-size:cover;background-position:center;"></div>
+      <h4>Maya Johnson</h4>
+      <p>Strength & conditioning coach. 8+ years experience with athletes and beginners.</p>
+    </div>
+
+    <div class="trainer">
+      <div class="img" style="background-image:url('https://images.unsplash.com/photo-1605296867304-46d5465a13f1?auto=format&fit=crop&w=800&q=80');background-size:cover;background-position:center;"></div>
+      <h4>Ravi Choudhary</h4>
+      <p>Functional trainer specialized in mobility and corrective exercise.</p>
+    </div>
+
+    <div class="trainer">
+      <div class="img" style="background-image:url('https://media.glamour.com/photos/5696653593ef4b095210c925/master/w_320%2Cc_limit/health-fitness-2009-06-0610-gym-work-out_li.jpg');background-size:cover;background-position:center;"></div>
+      <h4>Leah Kim</h4>
+      <p>Certified personal trainer focusing on hypertrophy & physique transformations.</p>
+    </div>
+
+    <div class="trainer">
+      <div class="img" style="background-image:url('https://cdn.prod.website-files.com/61f6a1f670934ed39d548853/64aa696d1c7d8e5587a8cfa1_The%20Bodybuilders.webp');background-size:cover;background-position:center;"></div>
+      <h4>Marcus Reed</h4>
+      <p>CrossFit and endurance expert helping clients boost stamina and recovery.</p>
+    </div>
+  </div>
+</section>
+
+
+    <!-- PLANS -->
+    <section id="plans" class="container" style="padding:12px 0">
+      <h3 style="margin-bottom:14px">Membership Plans</h3>
+      <div class="plans">
+        <div class="plan">
+          <div class="badge">Popular</div>
+          <div class="price">₹1,200 <span style="font-size:14px;font-weight:500;color:var(--muted)">/ month</span></div>
+          <p>Monthly access • Free orientation • Locker access</p>
+          <div class="action"><button class="ghost" onclick="scrollToAndSelect('admission','1-month')">Select</button></div>
+        </div>
+
+        <div class="plan">
+          <div class="price">₹3,200 <span style="font-size:14px;font-weight:500;color:var(--muted)">/ 3 months</span></div>
+          <p>Quarterly plan • 1 PT session included • Nutrition check</p>
+          <div class="action"><button class="ghost" onclick="scrollToAndSelect('admission','3-months')">Select</button></div>
+        </div>
+
+        <div class="plan">
+          <div class="price">₹10,900 <span style="font-size:14px;font-weight:500;color:var(--muted)">/ year</span></div>
+          <p>Best value • Priority booking • Discounted PT</p>
+          <div class="action"><button class="ghost" onclick="scrollToAndSelect('admission','12-months')">Select</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMISSION FORM -->
+    <section id="admission" class="container" style="padding:18px 0">
+      <h3 style="margin-bottom:12px">Admission Form</h3>
+      <div class="form-wrap">
+        <form id="admissionForm" autocomplete="on" novalidate>
+          <!-- row: name + email -->
+          <div class="row">
+            <div class="half">
+              <label for="name">Full name *</label>
+              <input id="name" name="name" type="text" placeholder="Omkar Latta" required />
+              <div class="err" id="err-name">Please enter 3+ letters (no numbers).</div>
+            </div>
+            <div class="half">
+              <label for="email">Email *</label>
+              <input id="email" name="email" type="email" placeholder="you@domain.com" required />
+              <div class="err" id="err-email">Enter a valid email address.</div>
+            </div>
+          </div>
+
+          <!-- row: phone + age -->
+          <div class="row">
+            <div class="half">
+              <label for="phone">Phone (10 digits) *</label>
+              <input id="phone" name="phone" type="tel" placeholder="9876543210" inputmode="numeric" required />
+              <div class="err" id="err-phone">Enter a valid 10-digit phone number.</div>
+            </div>
+            <div class="half">
+              <label for="age">Age *</label>
+              <input id="age" name="age" type="number" min="18" max="60" placeholder="22" required />
+              <div class="err" id="err-age">Age must be between 18 and 60.</div>
+            </div>
+          </div>
+
+          <!-- health -->
+          <div>
+            <label for="health">Any health issues (optional)</label>
+            <textarea id="health" name="health" rows="2" placeholder="e.g., asthma, knee pain..."></textarea>
+          </div>
+
+          <!-- membership -->
+          <div class="row">
+            <div class="half">
+              <label for="membership">Membership type *</label>
+              <select id="membership" name="membership" required>
+                <option value="">Select plan</option>
+                <option value="1-month">1 Month — ₹1,200</option>
+                <option value="3-months">3 Months — ₹3,200</option>
+                <option value="6-months">6 Months — ₹5,900</option>
+                <option value="12-months">12 Months — ₹10,900</option>
+              </select>
+              <div class="err" id="err-plan">Please choose a membership.</div>
+            </div>
+            <div class="half">
+              <label for="start">Preferred start date</label>
+              <input id="start" name="start" type="date" />
+              <div class="note">If empty, we'll start ASAP after confirmation.</div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:12px;align-items:center;margin-top:6px">
+            <div class="note" style="flex:1">All fields with * are required. We keep your data private.</div>
+            <button type="submit" class="submit" id="submitBtn" disabled>Submit application</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <footer class="container">
+      <div>© FitBase • Contact: +91 70000 00000 • Address: 123 Fitness St.</div>
+    </footer>
+
+  </div> <!-- container -->
+</div> <!-- wrap -->
+
+<!-- THANK YOU / SUMMARY MODAL -->
+<div id="modal" aria-hidden="true" style="position:fixed;inset:0;display:grid;place-items:center;z-index:80;pointer-events:none;opacity:0;transition:all .35s">
+  <div style="width:min(720px,96%);background:linear-gradient(180deg,#021226,#082533);padding:22px;border-radius:14px;color:#e6f6ff;box-shadow:0 20px 60px rgba(0,0,0,0.6);transform:translateY(10px)">
+    <div style="display:flex;justify-content:space-between;gap:12px;align-items:center">
+      <div>
+        <div style="font-size:18px;font-weight:800;color:var(--accent)">Thank you — welcome to FitBase</div>
+        <div id="modal-sub" style="color:var(--muted);margin-top:6px">We've received your application.</div>
+      </div>
+      <div>
+        <button onclick="closeModal()" style="background:linear-gradient(90deg,var(--accent),var(--accent-2));border:none;padding:8px 12px;border-radius:10px;font-weight:700;cursor:pointer;color:#021825">Close</button>
+      </div>
+    </div>
+    <div id="modal-body" style="margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:12px;color:#dff6ff">
+      <!-- details filled by JS -->
+    </div>
+  </div>
+</div>
+
+<script>
+/* -------------------------
+   Utilities & element refs
+   ------------------------- */
+const form = document.getElementById('admissionForm');
+const submitBtn = document.getElementById('submitBtn');
+const inputs = {
+  name: document.getElementById('name'),
+  email: document.getElementById('email'),
+  phone: document.getElementById('phone'),
+  age: document.getElementById('age'),
+  health: document.getElementById('health'),
+  membership: document.getElementById('membership'),
+  start: document.getElementById('start')
+};
+const errors = {
+  name: document.getElementById('err-name'),
+  email: document.getElementById('err-email'),
+  phone: document.getElementById('err-phone'),
+  age: document.getElementById('err-age'),
+  plan: document.getElementById('err-plan')
+};
+
+const modal = document.getElementById('modal');
+const modalBody = document.getElementById('modal-body');
+const modalSub = document.getElementById('modal-sub');
+const scrollLine = document.getElementById('scrollLine');
+
+/* -------------------------
+   Validation logic
+   ------------------------- */
+function validName(v){
+  return /^[A-Za-z\s]{3,}$/.test(v);
+}
+function validEmail(v){
+  // RFC-like but compact: allows plus, subdomains, many TLDs
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+}
+function validPhone(v){
+  return /^[6-9]\d{9}$/.test(v.replace(/\D/g,'')); // India-style 10 digits starting 6-9
+}
+function validAge(v){
+  const n = Number(v);
+  return Number.isInteger(n) && n >= 18 && n <= 60;
+}
+function validPlan(v){
+  return v && v.trim() !== '';
+}
+
+function showErr(el, show){
+  el.style.display = show ? 'block' : 'none';
+}
+
+/* live validation and enabling submit */
+function validateAll(){
+  const vname = validName(inputs.name.value.trim());
+  const vemail = validEmail(inputs.email.value.trim());
+  const vphone = validPhone(inputs.phone.value.trim());
+  const vage = validAge(inputs.age.value.trim());
+  const vplan = validPlan(inputs.membership.value);
+
+  showErr(errors.name, !vname);
+  showErr(errors.email, !vemail);
+  showErr(errors.phone, !vphone);
+  showErr(errors.age, !vage);
+  showErr(errors.plan, !vplan);
+
+  const ok = vname && vemail && vphone && vage && vplan;
+  submitBtn.disabled = !ok;
+  return ok;
+}
+
+/* attach live events */
+Object.values(inputs).forEach(inp=>{
+  if(!inp) return;
+  inp.addEventListener('input', validateAll);
+  inp.addEventListener('blur', validateAll);
+});
+
+/* -------------------------
+   on submit
+   ------------------------- */
+form.addEventListener('submit', e=>{
+  e.preventDefault();
+  if(!validateAll()) {
+    // small UX: flash scroll to first error
+    const firstError = document.querySelector('.err[style*="block"]');
+    if(firstError) firstError.scrollIntoView({behavior:'smooth', block:'center'});
+    return;
+  }
+
+  // gather data
+  const data = {
+    name: inputs.name.value.trim(),
+    email: inputs.email.value.trim(),
+    phone: inputs.phone.value.replace(/\D/g,''),
+    age: inputs.age.value.trim(),
+    health: inputs.health.value.trim(),
+    membership: inputs.membership.value,
+    membershipLabel: inputs.membership.selectedOptions[0].text,
+    start: inputs.start.value || 'ASAP',
+    submittedAt: new Date().toISOString()
+  };
+
+  // store in localStorage (mock DB)
+  const db = JSON.parse(localStorage.getItem('fitbase_applications') || '[]');
+  db.push(data);
+  localStorage.setItem('fitbase_applications', JSON.stringify(db));
+
+  // show modal summary
+  showModal(data);
+
+  // small animation: progress line
+  animateScrollLine();
+});
+
+/* -------------------------
+   Modal show/close
+   ------------------------- */
+function showModal(data){
+  modalBody.innerHTML = `
+    <div><strong>Name</strong><div style="margin-top:6px">${escapeHtml(data.name)}</div></div>
+    <div><strong>Plan</strong><div style="margin-top:6px">${escapeHtml(data.membershipLabel)}</div></div>
+    <div><strong>Phone</strong><div style="margin-top:6px">${escapeHtml(data.phone)}</div></div>
+    <div><strong>Start</strong><div style="margin-top:6px">${escapeHtml(data.start)}</div></div>
+    <div style="grid-column:1 / -1;margin-top:12px;color:var(--muted)"><strong>Notes:</strong> ${escapeHtml(data.health || 'No health issues specified')}</div>
+  `;
+  modalSub.textContent = `Thanks ${data.name.split(' ')[0] || ''}, we'll contact you soon.`;
+  modal.style.pointerEvents = 'auto';
+  modal.style.opacity = '1';
+  modal.style.transition = 'all .35s';
+  modal.setAttribute('aria-hidden','false');
+
+  // subtle confetti-like effect: quick ring pulse on logo area (hack: animate brand)
+  const logo = document.querySelector('.logo');
+  if(logo){
+    logo.style.transform = 'scale(1.06) rotate(-6deg)';
+    setTimeout(()=> logo.style.transform = '', 700);
+  }
+}
+
+function closeModal(){
+  modal.style.pointerEvents = 'none';
+  modal.style.opacity = '0';
+  modal.setAttribute('aria-hidden','true');
+
+  // reset form for next entry
+  form.reset();
+  validateAll();
+}
+
+/* -------------------------
+   helper navigation / UI
+   ------------------------- */
+function scrollToSection(id){
+  const el = document.getElementById(id);
+  if(!el) return;
+  el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function scrollToAndSelect(id, planVal){
+  scrollToSection(id);
+  setTimeout(()=>{
+    const sel = document.getElementById('membership');
+    if(sel){
+      sel.value = planVal;
+      validateAll();
+      // focus submit button area
+      document.getElementById('submitBtn').scrollIntoView({behavior:'smooth',block:'center'});
+    }
+  }, 450);
+}
+
+/* animate a short progress under nav to show success */
+function animateScrollLine(){
+  scrollLine.style.width = '0%';
+  scrollLine.style.transition = 'none';
+  requestAnimationFrame(()=>{
+    scrollLine.style.transition = 'width 1s cubic-bezier(.2,.9,.22,1)';
+    scrollLine.style.width = '100%';
+    setTimeout(()=> scrollLine.style.width = '0%', 1400);
+  });
+}
+
+/* escape for safety in modal */
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, c=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+/* -------------------------
+   Load draft if present
+   ------------------------- */
+(function loadDraft(){
+  const draft = JSON.parse(localStorage.getItem('fitbase_draft') || 'null');
+  if(draft){
+    // ask user quickly
+    if(confirm('Load saved application draft?')){
+      for(const k in draft) if(inputs[k]) inputs[k].value = draft[k];
+      validateAll();
+    }
+  }
+})();
+
+/* optional: auto-save draft when typing (light) */
+let draftTimer = null;
+form.addEventListener('input', ()=>{
+  clearTimeout(draftTimer);
+  draftTimer = setTimeout(()=>{
+    const draft = {};
+    for(const k in inputs) draft[k] = inputs[k].value;
+    localStorage.setItem('fitbase_draft', JSON.stringify(draft));
+  }, 800);
+});
+
+/* initialize */
+validateAll();
+
+</script>
+</body>
+</html>

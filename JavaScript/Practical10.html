@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Records | JSON + LocalStorage</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0;font-family:'Poppins',sans-serif;}
+  body{
+    background:linear-gradient(135deg,#f9f9f9,#e0f7fa);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px 10px;
+  }
+  .dashboard{
+    width:100%;
+    max-width:900px;
+    background:rgba(255,255,255,0.85);
+    backdrop-filter:blur(15px);
+    border-radius:20px;
+    box-shadow:0 8px 30px rgba(0,0,0,0.15);
+    padding:40px 30px;
+    position:relative;
+    overflow:hidden;
+  }
+  h1{
+    text-align:center;
+    font-size:2rem;
+    font-weight:600;
+    background:linear-gradient(90deg,#00bcd4,#ff4081);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    margin-bottom:20px;
+  }
+  .form-section{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px;
+    margin-bottom:25px;
+  }
+  .form-section input{
+    padding:10px 15px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    outline:none;
+    transition:0.3s;
+    flex:1;
+    min-width:120px;
+  }
+  .form-section input:focus{
+    border-color:#00bcd4;
+    box-shadow:0 0 5px rgba(0,188,212,0.4);
+  }
+  .form-section button{
+    padding:10px 18px;
+    background:linear-gradient(90deg,#00bcd4,#ff4081);
+    border:none;
+    color:white;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:600;
+    transition:0.3s;
+  }
+  .form-section button:hover{
+    transform:scale(1.05);
+  }
+  table{
+    width:100%;
+    border-collapse:collapse;
+    overflow:hidden;
+    border-radius:15px;
+  }
+  th,td{
+    padding:14px 12px;
+    text-align:left;
+    font-size:0.95rem;
+  }
+  th{
+    background:linear-gradient(90deg,#b2ebf2,#fce4ec);
+    text-transform:uppercase;
+    font-weight:600;
+    font-size:0.85rem;
+    color:#444;
+  }
+  tr:nth-child(even){background:rgba(0,0,0,0.03);}
+  tr:hover{background:rgba(0,0,0,0.06);}
+  td{
+    color:#333;
+  }
+  .action-btn{
+    background:none;
+    border:none;
+    color:#ff4081;
+    cursor:pointer;
+    font-weight:600;
+    transition:0.3s;
+  }
+  .action-btn:hover{transform:scale(1.1);}
+  footer{
+    text-align:center;
+    margin-top:20px;
+    font-size:0.8rem;
+    color:#666;
+  }
+  @media(max-width:600px){
+    .form-section{flex-direction:column;align-items:stretch;}
+  }
+</style>
+</head>
+<body>
+  <div class="dashboard">
+    <h1>Student Records Portal</h1>
+    <div class="form-section">
+      <input type="text" id="name" placeholder="Enter Name">
+      <input type="number" id="age" placeholder="Enter Age">
+      <input type="text" id="course" placeholder="Enter Course">
+      <input type="text" id="grade" placeholder="Enter Grade">
+      <button id="addBtn">Add Student</button>
+    </div>
+    <table>
+      <thead>
+        <tr><th>Name</th><th>Age</th><th>Course</th><th>Grade</th><th>Action</th></tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+    <footer>JSON Handling • LocalStorage • Dynamic UI (2025)</footer>
+  </div>
+
+<script>
+let students = JSON.parse(localStorage.getItem('students')) || [
+  { name: "Krishna Latta", age: 22, course: "AI & ML", grade: "A+" },
+  { name: "Sophia Fernandes", age: 21, course: "Web Dev", grade: "A" },
+  { name: "Rohan Gupta", age: 20, course: "Cyber Security", grade: "B+" }
+];
+
+const tbody = document.getElementById('tableBody');
+const addBtn = document.getElementById('addBtn');
+
+function renderTable(){
+  tbody.innerHTML = "";
+  students.forEach((s,index)=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${s.name}</td>
+      <td>${s.age}</td>
+      <td>${s.course}</td>
+      <td>${s.grade}</td>
+      <td><button class="action-btn" onclick="removeStudent(${index})">Remove</button></td>
+    `;
+    tbody.appendChild(tr);
+  });
+  localStorage.setItem('students', JSON.stringify(students));
+}
+renderTable();
+
+addBtn.addEventListener('click',()=>{
+  const name = document.getElementById('name').value.trim();
+  const age = document.getElementById('age').value.trim();
+  const course = document.getElementById('course').value.trim();
+  const grade = document.getElementById('grade').value.trim();
+  
+  if(!name || !age || !course || !grade){
+    alert("Please fill all fields.");
+    return;
+  }
+  students.push({ name, age, course, grade });
+  renderTable();
+  document.getElementById('name').value='';
+  document.getElementById('age').value='';
+  document.getElementById('course').value='';
+  document.getElementById('grade').value='';
+});
+
+function removeStudent(index){
+  if(confirm("Are you sure to remove this student?")){
+    students.splice(index,1);
+    renderTable();
+  }
+}
+</script>
+</body>
+</html>

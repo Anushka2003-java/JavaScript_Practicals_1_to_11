@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dynamic Class Scheduler | Timers & UI</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+  * {box-sizing: border-box; margin:0; padding:0; font-family:'Poppins',sans-serif;}
+  body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#e0f7fa,#fff8e1);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+  }
+
+  .container{
+    width:90%;
+    max-width:800px;
+    background:rgba(255,255,255,0.85);
+    backdrop-filter:blur(12px);
+    border-radius:25px;
+    padding:40px 30px;
+    box-shadow:0 10px 40px rgba(0,0,0,0.1);
+    position:relative;
+    text-align:center;
+  }
+
+  h1{
+    font-size:2rem;
+    background:linear-gradient(90deg,#00bcd4,#ff4081);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    font-weight:600;
+    margin-bottom:15px;
+  }
+
+  .clock{
+    font-size:1.2rem;
+    color:#333;
+    margin-bottom:20px;
+  }
+
+  .timer-ring{
+    position:relative;
+    width:140px;
+    height:140px;
+    border-radius:50%;
+    background:conic-gradient(#00bcd4 0deg,#ccc 0deg);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:20px auto;
+    transition:all 0.3s ease;
+  }
+
+  .timer-inner{
+    position:absolute;
+    width:110px;
+    height:110px;
+    background:#fff;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:2.2rem;
+    font-weight:600;
+    color:#00bcd4;
+  }
+
+  .schedule{
+    margin-top:30px;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 5px 20px rgba(0,0,0,0.05);
+  }
+
+  .class-item{
+    display:flex;
+    justify-content:space-between;
+    padding:15px 20px;
+    transition:0.3s;
+    background:rgba(255,255,255,0.9);
+  }
+  .class-item:nth-child(even){background:rgba(255,255,255,0.6);}
+  .class-item.active{
+    background:linear-gradient(90deg,#00bcd4,#ff80ab);
+    color:white;
+    box-shadow:0 0 20px rgba(255,128,171,0.4);
+    transform:scale(1.02);
+  }
+
+  .toast{
+    position:fixed;
+    bottom:30px;
+    right:30px;
+    background:linear-gradient(90deg,#00bcd4,#ff4081);
+    color:white;
+    padding:15px 25px;
+    border-radius:12px;
+    box-shadow:0 5px 25px rgba(0,0,0,0.2);
+    opacity:0;
+    transform:translateY(40px);
+    transition:0.4s ease;
+  }
+  .toast.show{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  @media(max-width:600px){
+    .timer-ring{width:110px;height:110px;}
+    .timer-inner{width:85px;height:85px;font-size:1.8rem;}
+  }
+</style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Class Scheduler</h1>
+    <div class="clock" id="clock">--:--:--</div>
+    <div class="timer-ring" id="ring">
+      <div class="timer-inner" id="timer">10</div>
+    </div>
+
+    <div class="schedule" id="schedule">
+      <div class="class-item"><span>Maths</span><span>9:00 AM</span></div>
+      <div class="class-item"><span>Data Structures</span><span>10:00 AM</span></div>
+      <div class="class-item"><span>AI & ML</span><span>11:00 AM</span></div>
+      <div class="class-item"><span>Web Development</span><span>12:00 PM</span></div>
+      <div class="class-item"><span>Cyber Security</span><span>1:00 PM</span></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Class Started!</div>
+
+<script>
+const timerDisplay = document.getElementById("timer");
+const ring = document.getElementById("ring");
+const toast = document.getElementById("toast");
+const items = document.querySelectorAll(".class-item");
+let currentIndex = 0;
+let totalTime = 10;
+
+// Live Clock
+function updateClock(){
+  const now = new Date();
+  document.getElementById("clock").textContent = now.toLocaleTimeString();
+}
+setInterval(updateClock,1000);
+updateClock();
+
+// Start Scheduler
+function startClassCycle(){
+  if(currentIndex >= items.length){
+    showToast("🎉 All Classes Completed!");
+    items.forEach(el=>el.classList.remove("active"));
+    timerDisplay.textContent = "Done";
+    ring.style.background = "conic-gradient(#00bcd4 360deg,#ccc 360deg)";
+    return;
+  }
+
+  let time = totalTime;
+  items.forEach(el=>el.classList.remove("active"));
+  const activeItem = items[currentIndex];
+  activeItem.classList.add("active");
+  showToast(`📘 ${activeItem.children[0].textContent} Started`);
+
+  const interval = setInterval(()=>{
+    timerDisplay.textContent = time;
+    const progress = ((totalTime - time) / totalTime) * 360;
+    ring.style.background = `conic-gradient(#00bcd4 ${progress}deg, #ccc ${progress}deg)`;
+    time--;
+
+    if(time < 0){
+      clearInterval(interval);
+      currentIndex++;
+      setTimeout(startClassCycle, 1000);
+    }
+  },1000);
+}
+
+function showToast(msg){
+  toast.textContent = msg;
+  toast.classList.add("show");
+  setTimeout(()=>toast.classList.remove("show"),3000);
+}
+
+startClassCycle();
+</script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>String Analyzer - JavaScript Project</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+    .glass-box {
+      width: 90%;
+      max-width: 700px;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+      padding: 40px;
+      color: #fff;
+      animation: fadeIn 1s ease forwards;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 10px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      background: linear-gradient(to right, #ffecd2, #fcb69f);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    p {
+      text-align: center;
+      margin-bottom: 25px;
+      opacity: 0.8;
+      font-size: 14px;
+    }
+    textarea {
+      width: 100%;
+      height: 120px;
+      border: none;
+      border-radius: 12px;
+      padding: 15px;
+      font-size: 15px;
+      color: #333;
+      outline: none;
+      resize: none;
+      transition: 0.3s;
+    }
+    textarea:focus {
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.5);
+    }
+    .buttons {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 15px;
+    }
+    button {
+      flex: 1;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+      font-size: 15px;
+    }
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 20px rgba(37, 117, 252, 0.4);
+    }
+    .output {
+      margin-top: 25px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      padding: 20px;
+      font-size: 16px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      color: #fff;
+      transition: all 0.4s ease;
+    }
+    .highlight {
+      color: #ffecd2;
+      font-weight: 600;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    footer {
+      text-align: center;
+      margin-top: 25px;
+      font-size: 13px;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+  <div class="glass-box">
+    <h1>String Analyzer</h1>
+    <p>Reverse your string or count vowels dynamically using JavaScript</p>
+
+    <textarea id="userInput" placeholder="Type or paste text here..."></textarea>
+
+    <div class="buttons">
+      <button onclick="reverseText()">Reverse String</button>
+      <button onclick="countVowels()">Count Vowels</button>
+    </div>
+
+    <div class="output" id="result">Output will appear here...</div>
+
+    <footer>Created for JavaScript Case Study • 2025</footer>
+  </div>
+
+  <script>
+    const resultBox = document.getElementById("result");
+    const inputBox = document.getElementById("userInput");
+
+    function reverseText() {
+      const text = inputBox.value.trim();
+      if (!text) {
+        showResult("Please enter some text first!");
+        return;
+      }
+      const reversed = text.split("").reverse().join("");
+      showResult(`🔁 <span class='highlight'>Reversed String:</span>\n${reversed}`);
+    }
+
+    function countVowels() {
+      const text = inputBox.value.toLowerCase();
+      if (!text.trim()) {
+        showResult("Please enter some text first!");
+        return;
+      }
+      const vowels = text.match(/[aeiou]/g);
+      const count = vowels ? vowels.length : 0;
+      showResult(`💬 <span class='highlight'>Total Vowels:</span> ${count}`);
+    }
+
+    function showResult(message) {
+      resultBox.innerHTML = message;
+      resultBox.style.transform = "scale(1.05)";
+      setTimeout(() => resultBox.style.transform = "scale(1)", 150);
+    }
+  </script>
+</body>
+</html>
